@@ -2,7 +2,7 @@ import Navbar from '@/components/Navbar';
 import Sidebar from '@/components/Sidebar';
 import { PropsWithChildren } from 'react';
 
-function layout({ children }: { children: PropsWithChildren }) {
+function Layout({ children }: PropsWithChildren) {
     return <main className='grid lg:grid-cols-5'>
       {/* first-col hide on small screen */}
       <div className='hidden lg:block lg:col-span-1 lg:min-h-screen'>
@@ -15,4 +15,4 @@ function layout({ children }: { children: PropsWithChildren }) {
       </div>
     </main>;
 }
-  export default layout;
+export default Layout;
