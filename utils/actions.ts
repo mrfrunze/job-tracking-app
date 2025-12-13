@@ -133,7 +133,7 @@ export async function getSingleJobAction(id: string): Promise<JobType | null> {
       },
     });
   } catch (error) {
-    console.log(error.message);
+    console.error('Error fetching job:', error);
     job = null;
   }
   if (!job) {
@@ -199,6 +199,7 @@ export async function getStatsAction(): Promise <{
     
     return defaultStats;
   } catch (error) {
+    console.error('Error fetching stats:', error);
     redirect('/jobs');
   }
 }
