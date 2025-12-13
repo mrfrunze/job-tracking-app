@@ -7,16 +7,22 @@ import {
     QueryClient,
 } from '@tanstack/react-query';
 
+export const dynamic = 'force-dynamic';
 
 async function JobDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;
   console.log("Params received:", params);
   const queryClient = new QueryClient();
   
-  await queryClient.prefetchQuery({
-    queryKey: ['job', resolvedParams.id],
-    queryFn: () => getSingleJobAction(resolvedParams.id),
-  });
+  try {
+    await queryClient.prefetchQuery({
+      queryKey: ['job', resolvedParams.id],
+      queryFn: () => getSingleJobAction(resolvedParams.id),
+    });
+  } catch (error) {
+    // Handle errors during prefetch (e.g., no user during build)
+    console.error('Error prefetching job:', error);
+  }
   
     return (
       <HydrationBoundary state={dehydrate(queryClient)}>
