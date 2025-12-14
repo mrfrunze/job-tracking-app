@@ -9,14 +9,14 @@ import dayjs from 'dayjs';
 
 function authenticateAndRedirect(): string {
     const { userId } = auth();
-    // console.log(`userId - ${userId}`);
     
-    if (!userId) redirect('/');
+    if (!userId) {
+        redirect('/');
+    }
     return userId;
 }
 
 export async function createJobAction(values: CreateAndEditJobType): Promise<JobType | null> {
-    // await new Promise((resolve) => setTimeout(resolve, 3000));
     const userId = authenticateAndRedirect();
     try {
       createAndEditJobSchema.parse(values);
@@ -105,7 +105,6 @@ export async function getAllJobsAction({
 
 export async function deleteJobAction(id: string): Promise<JobType | null> {
   const userId = authenticateAndRedirect();
-  console.log('UserId:', userId);
 
   try {
     const job: JobType = await prisma.job.delete({
@@ -199,7 +198,6 @@ export async function getStatsAction(): Promise <{
     
     return defaultStats;
   } catch (error) {
-    console.error('Error fetching stats:', error);
     redirect('/jobs');
   }
 }

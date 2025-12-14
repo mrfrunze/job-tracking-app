@@ -32,6 +32,13 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# documentation files created during troubleshooting
+*.md
+!README.md
+
+# test scripts
+test-connection.js
+
 
 # vercel
 .vercel
